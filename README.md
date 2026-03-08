@@ -1,73 +1,92 @@
-# React + TypeScript + Vite
+# TanStack Router – Praktisk Guide (80%-versionen)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Den här guiden lär ut **de 20% av TanStack Router som ger 80–90% av värdet i verkliga applikationer**.
 
-Currently, two official plugins are available:
+Guiden fokuserar på praktisk användning tillsammans med:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- React
+- TypeScript
+- TanStack Router
+- Tailwind
+- shadcn/ui
 
-## React Compiler
+Målet är **inte** att täcka varje funktion i routern.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Målet är att lära ut **de mönster som faktiskt används i riktiga applikationer**.
 
-## Expanding the ESLint configuration
+Varje lektion kräver att du **implementerar koden själv** medan du följer instruktionerna.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+---
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+# Vad du kommer att lära dig
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+När du har gått igenom guiden kommer du att förstå:
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+1. **TanStack Routers mentala modell**
+2. Hur **route-träd och layouts** fungerar
+3. **Typade URL-parametrar**
+4. **Query-parametrar för URL-driven UI-state**
+5. **Route loaders för datahämtning**
+6. **Prefetching för snabbare navigation**
+
+De här koncepten räcker för att bygga majoriteten av produktionsapplikationer.
+
+---
+
+# Exempelapplikation
+
+Genom hela guiden bygger vi ett litet dashboard-exempel.
+
+Routes:
+
+```
+/
+dashboard
+dashboard/users
+dashboard/users/:userId
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Route-träd:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
+RootLayout
+  DashboardLayout
+    UsersLayout
+      UsersIndex
+      UserDetail
+```
+
+---
+
+# Hur du använder guiden
+
+Varje lektion innehåller:
+
+1. Förklaring
+2. Implementationssteg
+3. Kodexempel
+4. Kontrollfrågor
+
+Du förväntas **skriva koden själv**, inte bara läsa.
+
+Det är viktigt för att verkligen förstå hur routern fungerar.
+
+---
+
+# Lektioner
+
+1. Mental modell  
+2. Router-setup  
+3. Nästlade layouts  
+4. Route-parametrar  
+5. Query-parametrar  
+6. Route loaders  
+7. Prefetching  
+8. Router-mönster  
+9. När använder man vad
+
+---
+
+# Starta kursen
+
+➡️ **Starta här:** [Lektion 1 – Mental modell](/docs/01-mental-model.md)
