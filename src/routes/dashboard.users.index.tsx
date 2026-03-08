@@ -41,6 +41,7 @@ function UsersPage() {
               <Link 
                 to="/dashboard/users/$userId" 
                 params={{ userId: u.id }}
+                preload="intent"
               >
                 {u.name}
               </Link>
