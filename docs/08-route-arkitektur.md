@@ -228,4 +228,3 @@ Global state-hantering
 ---
 
 ⬅️ **Föregående:** [Prefetching](07-prefetching.md)  
-➡️ **Nästa lektion:** [Router-mönster](09-router-patterns.md)
