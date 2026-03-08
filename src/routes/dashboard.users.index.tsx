@@ -1,6 +1,7 @@
+import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, Link } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/dashboard/users/')({
   validateSearch: (search) => ({
@@ -14,16 +15,15 @@ function UsersPage() {
     const navigate = Route.useNavigate()
 
 
- /*  const users = [
+  const users = [
     { id: '1', name: 'Ada Lovelace' },
     { id: '2', name: 'Grace Hopper' },
     { id: '3', name: 'Alan Turing' },
-  ] */
+  ]
 
   return (
     <>
-    <Card className="p-4">
-      <div className="text-lg font-semibold">Users</div>
+      <div className="text-lg font-semibold mb-4">Users</div>
 
       <Input
         placeholder="Search users..."
@@ -34,19 +34,20 @@ function UsersPage() {
           })
         }
       />
-    </Card>
-      <div className="text-lg font-semibold">Users</div>
-      {/* <div className="flex gap-4">
+      <div className="flex gap-4 mt-6">
         {users.map((u) => (
           <Card key={u.id} className="p-4">
             <Button asChild variant="ghost">
-              <Link to="/dashboard/users/$userId" params={{ userId: u.id }}>
+              <Link 
+                to="/dashboard/users/$userId" 
+                params={{ userId: u.id }}
+              >
                 {u.name}
               </Link>
             </Button>
           </Card>
         ))}
-      </div> */}
+      </div>
     </>
   )
 }

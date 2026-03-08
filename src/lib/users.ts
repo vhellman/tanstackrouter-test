@@ -1,3 +1,10 @@
+/**
+ * 
+ *  MOCKING A REST API FETCH
+ * 
+ */
+
+
 export type User = {
   id: string
   name: string
@@ -10,8 +17,9 @@ const USERS: User[] = [
   { id: '3', name: 'Alan Turing', email: 'alan@example.com' },
 ]
 
-export async function fetchUser(userId: string): Promise<User> {
-  await new Promise((resolve) => setTimeout(resolve, 300))
+export async function fetchUser(userId: string, timeout: number = 300): Promise<User> {
+  console.log("Running fetch...")
+  await new Promise((resolve) => setTimeout(resolve, timeout))
 
   const user = USERS.find((u) => u.id === userId)
 

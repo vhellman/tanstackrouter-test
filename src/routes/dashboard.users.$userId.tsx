@@ -4,14 +4,22 @@ import { Button } from '@/components/ui/button'
 import { fetchUser } from '@/lib/users'
 
 export const Route = createFileRoute('/dashboard/users/$userId')({
-  component: UserDetail,
-
+  component: UserDetailPage,
+  
+  pendingComponent: () => <div className="p-4">Loading user...</div>,
+  
+  errorComponent: ({ error }) => (
+    <div className="p-4 text-red-500">
+      Failed to load user: {error.message}
+    </div>
+  ),
+  
   loader: async ({ params }) => {
     return fetchUser(params.userId)
   },
 })
 
-function UserDetail() {
+function UserDetailPage() {
   const user = Route.useLoaderData()
 
   return (
